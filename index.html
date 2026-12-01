@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Go</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #2a1e14; --accent: #e0a95a; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Go game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap an intersection to place a stone. Surround empty areas and capture enemy stones by taking away all their liberties, the free points next to them. Before passing, capture any stones that cannot survive. When both players pass, territory is counted and the higher score wins.", "controls": [{"input": "Tap / Click", "action": "Place a stone"}, {"input": "Arrow keys + Enter", "action": "Move the cursor and place"}, {"input": "S", "action": "Pass"}, {"input": "Z", "action": "Undo"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Corners are the easiest places to make territory, then the sides, then the center.", "A group with two separate eyes can never be captured.", "If a group has only one liberty it is in atari: save it or let it go.", "Do not fill your own territory at the end: just pass."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
