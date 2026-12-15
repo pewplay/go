@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Go",
-  "description": "Surround territory and capture stones in the ancient game of Go on a 9×9 or 13×13 wooden board. Free Go against the computer, in your browser.",
-  "about": "Go is one of the oldest board games in the world: simple to learn and endlessly deep. Two players take turns placing black and white stones on the intersections of a wooden board, called a goban. Stones never move once placed, but they can be captured.\n\nA stone or a connected group of stones is captured when the other player fills every empty point next to it. The goal is to surround more of the board than your opponent. You cannot place a stone where it would have no free points unless it captures something, and the ko rule stops players from retaking a single stone back and forth forever.\n\nThe game ends when both players pass in a row. The score counts your stones on the board plus the empty points you surround, and White receives 6.5 points of komi for moving second. Start on the 9×9 board for quick games, move to 13×13 when you want more room, and play the friendly computer or a friend on the same device.",
-  "howToPlay": "Tap an intersection to place a stone. Surround empty areas and capture enemy stones by taking away all their liberties, the free points next to them. Before passing, capture any stones that cannot survive. When both players pass, territory is counted and the higher score wins.",
+  "description": "Surround territory and capture stones in Go on a 9×9 or 13×13 wooden board, vs the computer, a friend on one device, or online.",
+  "about": "Go is one of the oldest board games in the world: simple to learn and endlessly deep. Two players take turns placing black and white stones on the intersections of a wooden board, called a goban. Stones never move once placed, but they can be captured.\n\nA stone or a connected group of stones is captured when the other player fills every empty point next to it. The goal is to surround more of the board than your opponent. You cannot place a stone where it would have no free points unless it captures something, and the ko rule stops players from retaking a single stone back and forth forever.\n\nThe game ends when both players pass in a row. The score counts your stones on the board plus the empty points you surround, and White receives 6.5 points of komi for moving second. Start on the 9×9 board for quick games, move to 13×13 when you want more room, and play the computer at three levels, a friend on the same device, or a friend online with a code.",
+  "howToPlay": "Tap an intersection to place a stone. Surround empty areas and capture enemy stones by taking away all their liberties, the free points next to them. Before passing, capture any stones that cannot survive. When both players pass, territory is counted and the higher score wins. You can also resign, ask for a hint, or check the score estimate.",
   "controls": [
     {
       "input": "Tap / Click",
@@ -20,6 +20,10 @@
     {
       "input": "Z",
       "action": "Undo"
+    },
+    {
+      "input": "H",
+      "action": "Hint"
     },
     {
       "input": "Esc / P",
@@ -43,7 +47,11 @@
     },
     {
       "question": "How strong is the computer?",
-      "answer": "It is a friendly opponent for beginners. It captures, defends and builds territory, but experienced players will beat it easily."
+      "answer": "It is a friendly opponent for beginners, with Easy, Normal and Hard levels. It captures, defends and builds territory, but experienced players will beat it easily."
+    },
+    {
+      "question": "Can I play Go online with a friend?",
+      "answer": "Yes. Choose Online, share the code with a friend or use quick match. The host picks the 9×9 or 13×13 board, and colours swap in a rematch."
     }
   ],
   "category": "Board",
@@ -55,13 +63,13 @@
     "strategy"
   ],
   "author": "PewPlay",
-  "playMode": "SinglePlayer",
+  "playMode": "Both",
   "orientation": "any",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false
