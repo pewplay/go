@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#2a1e14">
+  <meta name="theme-color" content="#e9dcc0">
   <title>Go</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ui/pewplay-estetica.css">
 </head>
 <body>
   <!-- Original PewPlay mark: a goban corner with black and white stones, drawn as SVG. -->
@@ -32,28 +31,62 @@
   </svg>
 
   <main id="app">
-    <div id="hud" class="hidden" aria-live="polite">
-      <span id="hud-turn" class="chip turn"></span>
-      <span id="hud-caps" class="chip"></span>
-      <span id="hud-size" class="chip"></span>
+    <div id="hud-mode" class="hidden">
+      <div class="mode-name" id="hud-mode-name">vs Computer</div>
+      <div class="mode-sub" id="hud-mode-sub">Surround territory</div>
     </div>
 
-    <section id="stage" class="hidden" aria-label="Go board">
-      <p id="result" aria-live="polite"></p>
-      <div id="board-wrap">
-        <div id="board" role="group" aria-label="Intersections"></div>
+    <div id="scoreboard" class="hidden" aria-live="polite">
+      <div class="sb-side left" id="sb-side-black">
+        <div class="sb-name" id="sb-name-black">Black ●</div>
+        <div class="sb-score" id="sb-caps-black">0</div>
+        <div class="sb-sub">stones captured</div>
       </div>
-      <div id="controls">
-        <button id="btn-pass" class="pp-btn small" type="button">Pass</button>
-        <button id="btn-undo" class="pp-btn small" type="button">Undo</button>
-        <button id="btn-hint" class="pp-btn small" type="button">Hint</button>
-        <button id="btn-score" class="pp-btn small" type="button" aria-pressed="false">Score</button>
-        <button id="btn-resign" class="pp-btn small danger" type="button">Resign</button>
+      <div class="sb-mid">
+        <span class="sb-status" id="hud-turn">Black ● to play</span>
+        <span class="sb-count" id="hud-caps">Captures ● 0 · ○ 0</span>
+        <span class="sb-count" id="hud-size">9×9 · komi 6.5</span>
+      </div>
+      <div class="sb-side right" id="sb-side-white">
+        <div class="sb-name" id="sb-name-white">White ○</div>
+        <div class="sb-score" id="sb-caps-white">0</div>
+        <div class="sb-sub">captured · +6.5 komi</div>
+      </div>
+    </div>
+
+    <div id="ping" class="hidden"><span class="dot">●</span> <span id="ping-ms">– ms</span></div>
+
+    <section id="stage" class="hidden" aria-label="Go board">
+      <div id="board-row">
+        <aside class="bowl" aria-hidden="true">
+          <div class="bowl-label">Black took</div>
+          <div class="bowl-stones" id="bowl-black"></div>
+        </aside>
+        <div id="board-wrap">
+          <div id="board" role="group" aria-label="Intersections"></div>
+        </div>
+        <aside class="bowl" aria-hidden="true">
+          <div class="bowl-label">White took</div>
+          <div class="bowl-stones" id="bowl-white"></div>
+        </aside>
+      </div>
+      <div id="below">
+        <p id="result" aria-live="polite"></p>
+        <div id="controls">
+          <button id="btn-pass" class="pp-btn small" type="button">Pass</button>
+          <button id="btn-undo" class="pp-btn small" type="button">Undo</button>
+          <button id="btn-hint" class="pp-btn small" type="button">Hint</button>
+          <button id="btn-score" class="pp-btn small" type="button" aria-pressed="false">Score</button>
+          <button id="btn-resign" class="pp-btn small danger" type="button">Resign</button>
+        </div>
       </div>
     </section>
 
     <div class="topbar">
-      <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn hidden" type="button" aria-label="Pause">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
       </button>
       <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
@@ -67,7 +100,7 @@
           <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-goban"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Go</h1>
-            <p class="pp-start-lead">Surround territory and capture stones on a wooden goban. Both players pass to end the game; White gets 6.5 komi.</p>
+            <p class="pp-start-lead">Black slate against white shell on a kaya-wood goban. Surround territory, capture stones, and pass together to count — White gets 6.5 komi.</p>
           </div>
         </header>
         <div id="size-row">
@@ -80,7 +113,7 @@
         </div>
         <div class="pp-modes">
           <article class="pp-mode">
-            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#ddb06a"/><path d="M32 6v78M64 6v78M96 6v78M128 6v78M6 22h148M6 45h148M6 68h148" stroke="#5a3a14" stroke-width="2"/><circle cx="64" cy="45" r="13" fill="#17171c"/><circle cx="59" cy="40" r="4.5" fill="#5d5d63"/><circle cx="96" cy="22" r="12" fill="#f7f5ee" stroke="#8a8578" stroke-width="2"/><circle cx="96" cy="68" r="12" fill="#f7f5ee" stroke="#8a8578" stroke-width="2"/><rect x="8" y="8" width="34" height="16" rx="8" fill="#2a1e14"/><text x="25" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CPU</text></svg>
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#ddb06a"/><path d="M32 6v78M64 6v78M96 6v78M128 6v78M6 22h148M6 45h148M6 68h148" stroke="#5a3a14" stroke-width="2"/><circle cx="64" cy="45" r="13" fill="#17171c"/><circle cx="59" cy="40" r="4.5" fill="#5d5d63"/><circle cx="96" cy="22" r="12" fill="#f7f5ee" stroke="#8a8578" stroke-width="2"/><circle cx="96" cy="68" r="12" fill="#f7f5ee" stroke="#8a8578" stroke-width="2"/><rect x="8" y="8" width="34" height="16" rx="3" fill="#2a1e14"/><text x="25" y="19.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#fff">CPU</text></svg>
             <h2 class="pp-mode-title">vs Computer</h2>
             <p class="pp-mode-text">A friendly opponent that captures, defends and builds territory.</p>
             <div class="pp-seg" role="group" aria-label="Computer level">
@@ -132,6 +165,5 @@
   <script src="multiplayer/pewplay-mp.js"></script>
   <script src="multiplayer/pewplay-lobby.js"></script>
   <script src="game.js"></script>
-  <script src="ui/pewplay-estetica.js"></script>
 </body>
 </html>
