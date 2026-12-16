@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Go",
-  "description": "Surround territory and capture stones in Go on a 9×9 or 13×13 wooden board, vs the computer, a friend on one device, or online.",
-  "about": "Go is one of the oldest board games in the world: simple to learn and endlessly deep. Two players take turns placing black and white stones on the intersections of a wooden board, called a goban. Stones never move once placed, but they can be captured.\n\nA stone or a connected group of stones is captured when the other player fills every empty point next to it. The goal is to surround more of the board than your opponent. You cannot place a stone where it would have no free points unless it captures something, and the ko rule stops players from retaking a single stone back and forth forever.\n\nThe game ends when both players pass in a row. The score counts your stones on the board plus the empty points you surround, and White receives 6.5 points of komi for moving second. Start on the 9×9 board for quick games, move to 13×13 when you want more room, and play the computer at three levels, a friend on the same device, or a friend online with a code.",
-  "howToPlay": "Tap an intersection to place a stone. Surround empty areas and capture enemy stones by taking away all their liberties, the free points next to them. Before passing, capture any stones that cannot survive. When both players pass, territory is counted and the higher score wins. You can also resign, ask for a hint, or check the score estimate.",
+  "description": "Black slate against white shell on a kaya-wood goban: surround territory and capture stones in Go on a 9×9 or 13×13 board, vs the computer, a friend on one device, or online.",
+  "about": "Go is one of the oldest board games in the world: simple to learn and endlessly deep. Two players take turns placing black and white stones on the intersections of a wooden board, called a goban. Stones never move once placed, but they can be captured.\n\nA stone or a connected group of stones is captured when the other player fills every empty point next to it. The goal is to surround more of the board than your opponent. You cannot place a stone where it would have no free points unless it captures something, and the ko rule stops players from retaking a single stone back and forth forever.\n\nThe game ends when both players pass in a row. The score counts your stones on the board plus the empty points you surround, and White receives 6.5 points of komi for moving second. Start on the 9×9 board for quick games, move to 13×13 when you want more room, and play the computer at three levels, a friend on the same device, or a friend online with a code; online, a small ping readout sits at the bottom left. The scoreboard at the top centre counts the stones each side has captured and shows whose move it is, captured stones collect in the bowls beside the goban, and the red button at the top right switches fullscreen on and off from inside the game, in the menu too.",
+  "howToPlay": "Tap an intersection to place a stone — the coordinates around the goban name every point. Surround empty areas and capture enemy stones by taking away all their liberties, the free points next to them. Before passing, capture any stones that cannot survive. When both players pass, territory is counted and the higher score wins. You can also resign, ask for a hint, or check the score estimate; the big scoreboard at the top centre shows the captures and whose move it is.",
   "controls": [
     {
       "input": "Tap / Click",
@@ -14,27 +14,38 @@
       "action": "Move the cursor and place"
     },
     {
-      "input": "S",
+      "input": "Pass button / S",
       "action": "Pass"
     },
     {
-      "input": "Z",
+      "input": "Undo button / Z",
       "action": "Undo"
     },
     {
-      "input": "H",
+      "input": "Hint button / H",
       "action": "Hint"
     },
     {
+      "input": "Score button",
+      "action": "Show the territory estimate on the board"
+    },
+    {
+      "input": "Red button, top right",
+      "action": "Fullscreen on/off, also from the menu"
+    },
+    {
       "input": "Esc / P",
-      "action": "Pause"
+      "action": "Pause (in fullscreen, Esc leaves fullscreen)"
     }
   ],
   "tips": [
     "Corners are the easiest places to make territory, then the sides, then the center.",
     "A group with two separate eyes can never be captured.",
     "If a group has only one liberty it is in atari: save it or let it go.",
-    "Do not fill your own territory at the end: just pass."
+    "Do not fill your own territory at the end: just pass.",
+    "Watch the scoreboard: it counts captured stones for both sides, and the bowls beside the goban fill up as stones come off.",
+    "Online, the small ping at the bottom left shows how fast your connection is.",
+    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
   ],
   "faq": [
     {
@@ -51,7 +62,15 @@
     },
     {
       "question": "Can I play Go online with a friend?",
-      "answer": "Yes. Choose Online, share the code with a friend or use quick match. The host picks the 9×9 or 13×13 board, and colours swap in a rematch."
+      "answer": "Yes. Choose Online, share the code with a friend or use quick match. The host picks the 9×9 or 13×13 board, colours swap in a rematch, and a small ping readout at the bottom left shows your connection speed."
+    },
+    {
+      "question": "Can I play Go on a phone or tablet?",
+      "answer": "Yes. Tap an intersection to place a stone — no extra buttons over the goban. The board, scoreboard and controls fit portrait and landscape screens, and the red button at the top right gives you fullscreen."
+    },
+    {
+      "question": "How do I use fullscreen?",
+      "answer": "Tap the red button at the top right: it works in the menu and during the game, and tapping it again (or pressing Esc) leaves fullscreen. On iPhone, where Safari does not offer element fullscreen, the button is hidden."
     }
   ],
   "category": "Board",
