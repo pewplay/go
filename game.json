@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Go",
-  "description": "Black slate against white shell on a kaya-wood goban: surround territory and capture stones in Go on a 9×9 or 13×13 board, vs the computer, a friend on one device, or online.",
-  "about": "Go is one of the oldest board games in the world: simple to learn and endlessly deep. Two players take turns placing black and white stones on the intersections of a wooden board, called a goban. Stones never move once placed, but they can be captured.\n\nA stone or a connected group of stones is captured when the other player fills every empty point next to it. The goal is to surround more of the board than your opponent. You cannot place a stone where it would have no free points unless it captures something, and the ko rule stops players from retaking a single stone back and forth forever.\n\nThe game ends when both players pass in a row. The score counts your stones on the board plus the empty points you surround, and White receives 6.5 points of komi for moving second. Start on the 9×9 board for quick games, move to 13×13 when you want more room, and play the computer at three levels, a friend on the same device, or a friend online with a code; online, a small ping readout sits at the bottom left. The scoreboard at the top centre counts the stones each side has captured and shows whose move it is, captured stones collect in the bowls beside the goban, and the red button at the top right switches fullscreen on and off from inside the game, in the menu too.",
-  "howToPlay": "Tap an intersection to place a stone — the coordinates around the goban name every point. Surround empty areas and capture enemy stones by taking away all their liberties, the free points next to them. Before passing, capture any stones that cannot survive. When both players pass, territory is counted and the higher score wins. You can also resign, ask for a hint, or check the score estimate; the big scoreboard at the top centre shows the captures and whose move it is.",
+  "seoTitle": "Go: Play the Go Board Game Online Free (Baduk)",
+  "description": "Go is a free online board game: surround territory and capture stones on a 9×9 or 13×13 board against the computer or a friend.",
+  "about": "Go is one of the oldest board games in the world: simple to learn and endlessly deep. Two players take turns placing black and white stones on the intersections of a wooden board, called a goban. Stones never move once placed, but they can be captured.\n\nA stone or a connected group of stones is captured when the other player fills every empty point next to it. The goal is to surround more of the board than your opponent. You cannot place a stone where it would have no free points unless it captures something, and the ko rule stops players from retaking a single stone back and forth forever.\n\nThe game ends when both players pass in a row. The score counts your stones on the board plus the empty points you surround, and White receives 6.5 points of komi for moving second. Start on the 9×9 board for quick games, move to 13×13 when you want more room, and play the computer at three levels, a friend on the same device, or a friend online with a code. The scoreboard at the top centre counts the stones each side has captured and shows whose move it is, and captured stones collect in the bowls beside the goban.",
+  "howToPlay": "The aim of Go is to surround more of the board than your opponent. Players take turns placing black and white stones on the intersections. Placed stones never move, but a stone or connected group is captured when all its liberties, the empty points next to it, are filled. You cannot place a stone without free points unless it captures. The ko rule stops endless retaking of a single stone.\n\nThe game ends when both players pass in a row, so capture any doomed stones first. Your score is your stones on the board plus the empty points you surround. White adds 6.5 points of komi. Choose a 9×9 or 13×13 board and play the computer, a local friend or an online opponent.",
   "controls": [
     {
       "input": "Tap / Click",
@@ -43,11 +44,13 @@
     "A group with two separate eyes can never be captured.",
     "If a group has only one liberty it is in atari: save it or let it go.",
     "Do not fill your own territory at the end: just pass.",
-    "Watch the scoreboard: it counts captured stones for both sides, and the bowls beside the goban fill up as stones come off.",
-    "Online, the small ping at the bottom left shows how fast your connection is.",
-    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
+    "Watch the scoreboard: it counts captured stones for both sides, and the bowls beside the goban fill up as stones come off."
   ],
   "faq": [
+    {
+      "question": "What are the basic rules of Go for beginners?",
+      "answer": "Take turns placing stones on intersections, surround territory and capture enemy groups by filling their liberties. Two passes in a row end the game, and the larger area score wins."
+    },
     {
       "question": "Is Go free to play?",
       "answer": "Yes. Go is free and runs in your browser, with no download or account."
@@ -62,11 +65,11 @@
     },
     {
       "question": "Can I play Go online with a friend?",
-      "answer": "Yes. Choose Online, share the code with a friend or use quick match. The host picks the 9×9 or 13×13 board, colours swap in a rematch, and a small ping readout at the bottom left shows your connection speed."
+      "answer": "Yes. Choose Online, share the code with a friend or use quick match. The host picks the 9×9 or 13×13 board, and colours swap in a rematch."
     },
     {
       "question": "Can I play Go on a phone or tablet?",
-      "answer": "Yes. Tap an intersection to place a stone — no extra buttons over the goban. The board, scoreboard and controls fit portrait and landscape screens, and the red button at the top right gives you fullscreen."
+      "answer": "Yes. Tap an intersection to place a stone, with no extra buttons over the goban. The board, scoreboard and controls fit portrait and landscape screens."
     },
     {
       "question": "How do I use fullscreen?",
